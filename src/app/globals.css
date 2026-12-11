@@ -205,6 +205,49 @@ html {
 }
 
 /* ===========================================
+   Botones — destello lento en el borde.
+   Un arco de luz recorre el borde en 7 s por vuelta: perceptible,
+   sin movimiento brusco. Solo transform-free (usa mask + @property).
+   Se apaga con prefers-reduced-motion. Sin JS.
+   =========================================== */
+@property --btn-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+.btn-sheen {
+  position: relative;
+  isolation: isolate;
+}
+.btn-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--btn-angle),
+    transparent 0deg,
+    transparent 290deg,
+    var(--btn-sheen, rgba(224, 178, 91, 0.85)) 335deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: dm2-btn-sheen 7s linear infinite;
+}
+@keyframes dm2-btn-sheen {
+  to { --btn-angle: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-sheen::after {
+    display: none;
+  }
+}
+
+/* ===========================================
    .article-body — typography for blog post HTML
    Wraps content_html rendered via dangerouslySetInnerHTML.
    Tight, premium, institutional. Not Medium-style.

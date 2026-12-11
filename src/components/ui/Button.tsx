@@ -21,18 +21,18 @@ const variantStyles: Record<Variant, string> = {
   // CTA principal del sitio: brand-gold sobre brand-navy.
   // Hover oscurece el dorado pero mantiene presencia y contraste alto.
   gold:
-    'bg-gold-500 text-navy-900 hover:bg-gold-600 hover:text-navy-900 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-navy-900 focus-visible:ring-offset-2',
+    '[--btn-sheen:rgba(12,21,42,0.6)] bg-gold-500 text-navy-900 hover:bg-gold-600 hover:text-navy-900 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-navy-900 focus-visible:ring-offset-2',
   // CTA secundario sólido brand-blue
   primary:
-    'bg-navy-800 text-white hover:bg-navy-700 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2',
+    '[--btn-sheen:rgba(224,178,91,0.85)] bg-navy-800 text-white hover:bg-navy-700 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2',
   // Outline brand-blue. Sobre fondo claro: hover llena en navy.
   // Sobre fondo oscuro requiere override className específico (border-white/50 + hover:bg-white/10) para evitar relleno blanco.
   secondary:
-    'border border-navy-800 text-navy-800 bg-transparent hover:bg-navy-800 hover:text-white active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-navy-800 focus-visible:ring-offset-2',
+    '[--btn-sheen:rgba(224,178,91,0.85)] border border-navy-800 text-navy-800 bg-transparent hover:bg-navy-800 hover:text-white active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-navy-800 focus-visible:ring-offset-2',
   ghost:
     'text-navy-800 hover:text-navy-700 hover:underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-navy-800 focus-visible:ring-offset-2 rounded-sm',
   whatsapp:
-    'bg-[#25D366] text-white hover:bg-[#20bd5a] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2',
+    '[--btn-sheen:rgba(255,255,255,0.7)] bg-[#25D366] text-white hover:bg-[#20bd5a] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2',
 };
 
 const sizeStyles: Record<Size, string> = {
@@ -51,6 +51,7 @@ export function Button({
     'inline-flex items-center justify-center gap-2',
     'font-semibold rounded-md',
     'transition-all duration-150',
+    variant !== 'ghost' ? 'btn-sheen' : '',
     'hover:-translate-y-0.5',
     'min-h-[44px]',
     'disabled:opacity-50 disabled:pointer-events-none',
