@@ -21,10 +21,10 @@ const variantStyles: Record<Variant, string> = {
   // CTA principal del sitio: brand-gold sobre brand-navy.
   // Hover oscurece el dorado pero mantiene presencia y contraste alto.
   gold:
-    '[--btn-sheen:rgba(12,21,42,0.6)] bg-gold-500 text-navy-900 hover:bg-gold-600 hover:text-navy-900 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-navy-900 focus-visible:ring-offset-2',
+    '[--btn-sheen:#FFFFFF] bg-gold-500 text-navy-900 hover:bg-gold-600 hover:text-navy-900 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-navy-900 focus-visible:ring-offset-2',
   // CTA secundario sólido brand-blue
   primary:
-    '[--btn-sheen:#FFF1CC] bg-navy-800 text-white hover:bg-navy-700 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2',
+    '[--btn-sheen:rgba(224,178,91,0.85)] bg-navy-800 text-white hover:bg-navy-700 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2',
   // Outline brand-blue. Sobre fondo claro: hover llena en navy.
   // Sobre fondo oscuro requiere override className específico (border-white/50 + hover:bg-white/10) para evitar relleno blanco.
   secondary:
