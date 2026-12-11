@@ -268,7 +268,7 @@ export async function EntityPage(props: EntityPageProps) {
                       ancorado ao bottom-right sobre a imagem. Borde
                       sutil white/10 para destacar do navy ambiente do
                       overlay sem virar elemento suspenso. */}
-                  <aside className="lg:col-span-5 lg:pl-4">
+                  <aside className="lg:col-span-5 lg:pl-4" data-reveal="right">
                     <div className="relative bg-navy-900/95 text-white rounded-lg p-6 md:p-7 overflow-hidden border border-white/10 backdrop-blur-sm">
                       <div
                         aria-hidden="true"
@@ -316,7 +316,7 @@ export async function EntityPage(props: EntityPageProps) {
               {/* COL ESQUERDA — copy + CTA */}
               <div className="lg:col-span-7">
                 <p
-                  className="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-gold-600 mb-4"
+                  className="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-gold-700 mb-4"
                   style={{ fontFamily: 'var(--font-label)' }}
                 >
                   {entity.hero.eyebrow}
@@ -385,7 +385,7 @@ export async function EntityPage(props: EntityPageProps) {
       <Section bg="soft" spacing="default">
         <div className="max-w-3xl">
           <p
-            className="text-[11px] uppercase tracking-[0.2em] text-gold-600 mb-4"
+            className="text-[11px] uppercase tracking-[0.2em] text-gold-700 mb-4"
             style={{ fontFamily: 'var(--font-label)' }}
           >
             Visão geral
@@ -400,7 +400,7 @@ export async function EntityPage(props: EntityPageProps) {
       <Section spacing="default">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
           <div className="lg:col-span-4">
-            <div className="w-10 h-0.5 bg-gold-500 mb-5 rounded-full" />
+            <div data-gold-line className="w-10 h-0.5 bg-gold-500 mb-5 rounded-full" />
             <h2
               className="text-2xl md:text-3xl font-bold text-navy-900 tracking-tight leading-[1.15]"
               style={{ fontFamily: 'var(--font-display)' }}
@@ -410,8 +410,8 @@ export async function EntityPage(props: EntityPageProps) {
           </div>
           <div className="lg:col-span-8">
             <ul className="space-y-7 md:space-y-8">
-              {entity.contextPoints.map((point) => (
-                <li key={point.title} className="relative pl-6">
+              {entity.contextPoints.map((point, i) => (
+                <li key={point.title} className="relative pl-6" data-reveal="up" style={{ '--reveal-delay': `${i * 80}ms` } as React.CSSProperties}>
                   <span
                     aria-hidden="true"
                     className="absolute left-0 top-[11px] w-2 h-2 rounded-full bg-gold-500"
@@ -458,9 +458,11 @@ export async function EntityPage(props: EntityPageProps) {
             </p>
           </div>
           <ul className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
-            {entity.stakes.map((item) => (
+            {entity.stakes.map((item, i) => (
               <li
                 key={item.label}
+                data-reveal="up"
+                style={{ '--reveal-delay': `${i * 80}ms` } as React.CSSProperties}
                 className="relative bg-white/[0.04] border border-white/10 rounded-lg p-6 md:p-7 overflow-hidden"
               >
                 <span
@@ -486,7 +488,7 @@ export async function EntityPage(props: EntityPageProps) {
       <Section spacing="default">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-12">
           <div className="lg:col-span-3">
-            <div className="w-10 h-0.5 bg-gold-500 mb-5 rounded-full" />
+            <div data-gold-line className="w-10 h-0.5 bg-gold-500 mb-5 rounded-full" />
             <h2
               className="text-2xl md:text-3xl font-bold text-navy-900 mb-6 tracking-tight"
               style={{ fontFamily: 'var(--font-display)' }}
@@ -497,14 +499,14 @@ export async function EntityPage(props: EntityPageProps) {
               {withEmphasis(approach, EMPHASIS_LIGHT)}
             </p>
           </div>
-          <aside className="lg:col-span-2">
+          <aside className="lg:col-span-2" data-reveal="right">
             <div className="relative bg-white rounded-lg p-6 md:p-7 border border-[color:var(--color-border-soft)] overflow-hidden">
               <span
                 aria-hidden="true"
                 className="absolute top-0 left-0 right-0 h-[3px] bg-gold-500"
               />
               <p
-                className="text-[10px] uppercase tracking-[0.22em] text-gold-600 mb-3 mt-1"
+                className="text-[10px] uppercase tracking-[0.22em] text-gold-700 mb-3 mt-1"
                 style={{ fontFamily: 'var(--font-label)' }}
               >
                 Diferencial DM2 Contabilidade
@@ -522,7 +524,7 @@ export async function EntityPage(props: EntityPageProps) {
         <Section bg="soft" spacing="default">
           <div className="max-w-2xl mb-10 md:mb-12">
             <p
-              className="text-[11px] uppercase tracking-[0.2em] text-gold-600 mb-3"
+              className="text-[11px] uppercase tracking-[0.2em] text-gold-700 mb-3"
               style={{ fontFamily: 'var(--font-label)' }}
             >
               Processo
@@ -538,6 +540,8 @@ export async function EntityPage(props: EntityPageProps) {
             {entity.processo.map((step, i) => (
               <li
                 key={i}
+                data-reveal="up"
+                style={{ '--reveal-delay': `${i * 80}ms` } as React.CSSProperties}
                 className="relative bg-navy-900 rounded-lg p-6 md:p-7 border border-white/8 shadow-[0_10px_28px_-14px_rgba(7,71,93,0.30)]"
               >
                 <div className="flex items-baseline gap-3 mb-4">
@@ -566,7 +570,7 @@ export async function EntityPage(props: EntityPageProps) {
         <Section spacing="default" width="narrow">
           <div className="max-w-2xl mb-8 md:mb-10">
             <p
-              className="text-[11px] uppercase tracking-[0.2em] text-gold-600 mb-3"
+              className="text-[11px] uppercase tracking-[0.2em] text-gold-700 mb-3"
               style={{ fontFamily: 'var(--font-label)' }}
             >
               Perguntas frequentes
@@ -605,7 +609,8 @@ export async function EntityPage(props: EntityPageProps) {
                     <Link
                       key={s.slug}
                       href={`/servicos-contabeis/${s.slug}`}
-                      className="group relative block bg-white rounded-lg p-5 md:p-6 border border-[color:var(--color-border-soft)] hover:border-navy-800 hover:shadow-md transition-all"
+                      data-reveal="up"
+                      className="group relative block bg-white rounded-lg p-5 md:p-6 border border-[color:var(--color-border-soft)] hover:border-navy-800 hover:shadow-md hover:-translate-y-1 transition-all duration-200"
                     >
                       <span
                         aria-hidden="true"
@@ -617,7 +622,7 @@ export async function EntityPage(props: EntityPageProps) {
                       <p className="text-xs md:text-sm text-neutral-700 leading-snug pl-2 line-clamp-2">
                         {s.hero.subtitle}
                       </p>
-                      <span className="inline-flex items-center gap-1.5 mt-3 text-xs md:text-sm font-semibold text-navy-800 group-hover:text-gold-600 transition-colors pl-2">
+                      <span className="inline-flex items-center gap-1.5 mt-3 text-xs md:text-sm font-semibold text-navy-800 group-hover:text-gold-700 transition-colors pl-2">
                         Conhecer
                         <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
                       </span>
@@ -640,7 +645,8 @@ export async function EntityPage(props: EntityPageProps) {
                     <Link
                       key={n.slug}
                       href={`/${n.slug}`}
-                      className="group relative block bg-white rounded-lg p-5 md:p-6 border border-[color:var(--color-border-soft)] hover:border-navy-800 hover:shadow-md transition-all"
+                      data-reveal="up"
+                      className="group relative block bg-white rounded-lg p-5 md:p-6 border border-[color:var(--color-border-soft)] hover:border-navy-800 hover:shadow-md hover:-translate-y-1 transition-all duration-200"
                     >
                       <span
                         aria-hidden="true"
@@ -652,7 +658,7 @@ export async function EntityPage(props: EntityPageProps) {
                       <p className="text-xs md:text-sm text-neutral-700 leading-snug pl-2 line-clamp-2">
                         {n.hero.subtitle}
                       </p>
-                      <span className="inline-flex items-center gap-1.5 mt-3 text-xs md:text-sm font-semibold text-navy-800 group-hover:text-gold-600 transition-colors pl-2">
+                      <span className="inline-flex items-center gap-1.5 mt-3 text-xs md:text-sm font-semibold text-navy-800 group-hover:text-gold-700 transition-colors pl-2">
                         Conhecer
                         <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
                       </span>
@@ -677,7 +683,8 @@ export async function EntityPage(props: EntityPageProps) {
                     return (
                       <article
                         key={post.id}
-                        className="group relative flex flex-col rounded-lg overflow-hidden bg-white border border-[color:var(--color-border-soft)] hover:border-navy-800 hover:shadow-md transition-all"
+                        data-reveal="up"
+                        className="group relative flex flex-col rounded-lg overflow-hidden bg-white border border-[color:var(--color-border-soft)] hover:border-navy-800 hover:shadow-md hover:-translate-y-1 transition-all duration-200"
                       >
                         <div className="relative aspect-[16/10] bg-navy-50 overflow-hidden">
                           {post.coverImageUrl ? (

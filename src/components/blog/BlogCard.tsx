@@ -29,7 +29,7 @@ export function BlogCard({ post, priority = false }: BlogCardProps) {
   const coverAlt = post.coverImageAlt ?? post.title;
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-lg border border-neutral-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+    <article data-reveal="up" className="group relative flex flex-col overflow-hidden rounded-lg border border-neutral-200 bg-white transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
       <div className="relative aspect-[16/10] overflow-hidden bg-neutral-100">
         {cover ? (
           <Image

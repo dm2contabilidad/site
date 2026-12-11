@@ -190,9 +190,9 @@ export default function QuemSomosPage() {
       {/* B — História */}
       <Section spacing="lg">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-          <div className="max-w-xl">
+          <div className="max-w-xl" data-reveal="left">
             <p
-              className="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-gold-600 mb-4"
+              className="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-gold-700 mb-4"
               style={{ fontFamily: 'var(--font-label)' }}
             >
               Trajetória
@@ -231,7 +231,11 @@ export default function QuemSomosPage() {
               tratamento sobrio (sem overlay) para que aqui funcione como
               registro fotográfico do edifício, complementando o texto da
               trajetória sem competir visualmente. */}
-          <figure className="relative aspect-[4/3] overflow-hidden rounded-lg border border-navy-100 bg-navy-50">
+          <figure
+            data-reveal="right"
+            style={{ '--reveal-delay': '120ms' } as React.CSSProperties}
+            className="relative aspect-[4/3] overflow-hidden rounded-lg border border-navy-100 bg-navy-50"
+          >
             <Image
               src="/images/photos/fachada-predio-dm2-contabilidade.webp"
               alt="Fachada do prédio onde fica o escritório da DM2 Contabilidade, na Rua Vergueiro, 3086, Vila Mariana, São Paulo"
@@ -313,11 +317,11 @@ export default function QuemSomosPage() {
               interna (texto navy/neutral sobre branco) e ganha presença pelo
               contraste com o navy da seção. Sombra sutil reforça a elevação
               sem efeito gritón. */}
-          <aside className="bg-white border border-white/10 rounded-lg overflow-hidden shadow-2xl shadow-black/30">
+          <aside data-reveal="right" className="bg-white border border-white/10 rounded-lg overflow-hidden shadow-2xl shadow-black/30">
             <div aria-hidden="true" className="h-1 bg-gold-500" />
             <div className="p-6 md:p-7">
               <p
-                className="text-[11px] uppercase tracking-[0.22em] text-gold-600 mb-5"
+                className="text-[11px] uppercase tracking-[0.22em] text-gold-700 mb-5"
                 style={{ fontFamily: 'var(--font-label)' }}
               >
                 Ficha técnica do escritório
@@ -379,7 +383,7 @@ export default function QuemSomosPage() {
       <Section spacing="lg">
         <div className="max-w-3xl mb-12">
           <p
-            className="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-gold-600 mb-4"
+            className="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-gold-700 mb-4"
             style={{ fontFamily: 'var(--font-label)' }}
           >
             Método
@@ -401,11 +405,13 @@ export default function QuemSomosPage() {
           {operatingPrinciples.map((p, i) => (
             <li
               key={p.title}
+              data-reveal="up"
+              style={{ '--reveal-delay': `${i * 80}ms` } as React.CSSProperties}
               className="rounded-lg border border-neutral-200 bg-white p-6 md:p-7"
             >
               <div className="flex items-start gap-4">
                 <span
-                  className="flex-shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-full border border-gold-500 text-gold-600 text-sm font-semibold"
+                  className="flex-shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-full border border-gold-500 text-gold-700 text-sm font-semibold"
                   style={{ fontFamily: 'var(--font-display)' }}
                   aria-hidden="true"
                 >
@@ -497,7 +503,7 @@ export default function QuemSomosPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
           <div className="max-w-xl">
             <p
-              className="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-gold-600 mb-4"
+              className="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-gold-700 mb-4"
               style={{ fontFamily: 'var(--font-label)' }}
             >
               Endereço e atendimento
@@ -673,7 +679,7 @@ export default function QuemSomosPage() {
       <Section bg="soft" spacing="default">
         <div className="max-w-3xl mb-10">
           <p
-            className="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-gold-600 mb-4"
+            className="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-gold-700 mb-4"
             style={{ fontFamily: 'var(--font-label)' }}
           >
             Frentes de atuação
@@ -691,11 +697,11 @@ export default function QuemSomosPage() {
           </p>
         </div>
         <ul className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {services.map((s) => (
-            <li key={s.href}>
+          {services.map((s, i) => (
+            <li key={s.href} data-reveal="up" style={{ '--reveal-delay': `${i * 80}ms` } as React.CSSProperties}>
               <Link
                 href={s.href}
-                className="group block rounded-lg border border-neutral-200 bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-gold-300 hover:shadow-md"
+                className="group block rounded-lg border border-neutral-200 bg-white p-6 transition-all duration-200 hover:-translate-y-1 hover:border-gold-300 hover:shadow-md"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div>
@@ -708,7 +714,7 @@ export default function QuemSomosPage() {
                   </div>
                   <span
                     aria-hidden="true"
-                    className="flex-shrink-0 mt-1 text-gold-600 group-hover:translate-x-0.5 transition-transform"
+                    className="flex-shrink-0 mt-1 text-gold-700 group-hover:translate-x-0.5 transition-transform"
                   >
                     ›
                   </span>

@@ -220,7 +220,7 @@ export function ContactForm() {
         {submitting ? 'Enviando...' : 'Enviar mensagem'}
       </Button>
 
-      <p className="text-xs text-neutral-400">
+      <p className="text-xs text-neutral-600">
         Ao enviar, você concorda com nossa{' '}
         <a href="/privacidade" className="underline hover:text-neutral-600">
           política de privacidade

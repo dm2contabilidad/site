@@ -18,7 +18,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
         >
           {label}
           {optional && (
-            <span className="text-neutral-400 font-normal ml-1">(opcional)</span>
+            <span className="text-neutral-500 font-normal ml-1">(opcional)</span>
           )}
         </label>
         <textarea
@@ -29,7 +29,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
             w-full px-4 py-3 rounded-md border text-base
             bg-white text-navy-900
             border-[color:var(--color-border-soft)]
-            placeholder:text-neutral-400
+            placeholder:text-neutral-500
             focus:border-navy-800 focus:ring-2 focus:ring-gold-500/30
             focus:outline-none
             transition-colors duration-150

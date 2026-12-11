@@ -159,10 +159,12 @@ export default function ServicosContabeisPage() {
 
       <Section spacing="lg">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
-          {serviceList.map((service) => (
+          {serviceList.map((service, i) => (
             <Link
               key={service.slug}
               href={`/servicos-contabeis/${service.slug}`}
+              data-reveal="up"
+              style={{ '--reveal-delay': `${i * 80}ms` } as React.CSSProperties}
               className="group relative flex flex-col bg-white rounded-lg border border-[color:var(--color-border-soft)] p-7 md:p-9 hover:border-navy-800 hover:shadow-[0_8px_28px_-12px_rgba(7,71,93,0.18)] transition-all"
             >
               {/* Acento gold superior */}
@@ -171,7 +173,7 @@ export default function ServicosContabeisPage() {
                 className="absolute top-0 left-7 right-7 md:left-9 md:right-9 h-[3px] bg-gold-500 rounded-full"
               />
               <p
-                className="text-[10px] uppercase tracking-[0.22em] text-gold-600 mb-3"
+                className="text-[10px] uppercase tracking-[0.22em] text-gold-700 mb-3"
                 style={{ fontFamily: 'var(--font-label)' }}
               >
                 {service.hero.eyebrow}
@@ -199,7 +201,7 @@ export default function ServicosContabeisPage() {
                 </p>
               </div>
 
-              <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-navy-800 group-hover:text-gold-600 transition-colors">
+              <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-navy-800 group-hover:text-gold-700 transition-colors">
                 Conhecer {service.title.toLowerCase()}
                 <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
               </span>
@@ -248,9 +250,11 @@ export default function ServicosContabeisPage() {
                 title: 'Proposta clara',
                 text: 'Apresentamos escopo, prazos e valor mensal. Sem letra miúda, sem fidelidade abusiva. Você decide se quer começar.',
               },
-            ].map((step) => (
+            ].map((step, i) => (
               <li
                 key={step.n}
+                data-reveal="up"
+                style={{ '--reveal-delay': `${i * 80}ms` } as React.CSSProperties}
                 className="bg-white rounded-lg p-6 shadow-lg shadow-black/20"
               >
                 <p

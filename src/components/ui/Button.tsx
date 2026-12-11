@@ -21,7 +21,7 @@ const variantStyles: Record<Variant, string> = {
   // CTA principal del sitio: brand-gold sobre brand-navy.
   // Hover oscurece el dorado pero mantiene presencia y contraste alto.
   gold:
-    'bg-gold-500 text-navy-900 hover:bg-gold-600 hover:text-white active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-navy-900 focus-visible:ring-offset-2',
+    'bg-gold-500 text-navy-900 hover:bg-gold-600 hover:text-navy-900 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-navy-900 focus-visible:ring-offset-2',
   // CTA secundario sólido brand-blue
   primary:
     'bg-navy-800 text-white hover:bg-navy-700 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2',
@@ -51,6 +51,7 @@ export function Button({
     'inline-flex items-center justify-center gap-2',
     'font-semibold rounded-md',
     'transition-all duration-150',
+    'hover:-translate-y-0.5',
     'min-h-[44px]',
     'disabled:opacity-50 disabled:pointer-events-none',
     variantStyles[variant],

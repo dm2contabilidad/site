@@ -222,7 +222,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
       {featuredPosts.length > 0 && (
         <Section spacing="default" bg="white">
           <p
-            className="mb-6 text-[11px] sm:text-xs uppercase tracking-[0.22em] text-gold-600"
+            className="mb-6 text-[11px] sm:text-xs uppercase tracking-[0.22em] text-gold-700"
             style={{ fontFamily: 'var(--font-label)' }}
           >
             Em destaque
@@ -394,7 +394,7 @@ function FeaturedBlogCard({ post, priority = false }: FeaturedBlogCardProps) {
   const coverAlt = post.coverImageAlt ?? post.title;
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-lg border border-neutral-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-gold-300 hover:shadow-lg">
+    <article data-reveal="up" className="group relative flex flex-col overflow-hidden rounded-lg border border-neutral-200 bg-white transition-all duration-200 hover:-translate-y-1 hover:border-gold-300 hover:shadow-lg">
       <div className="relative aspect-[16/9] overflow-hidden bg-neutral-100">
         {cover ? (
           <Image
@@ -478,7 +478,7 @@ function Pagination({ page, totalPages, buildHref }: PaginationProps) {
             <li
               key={`e-${i}`}
               aria-hidden="true"
-              className="px-2 text-sm text-neutral-400"
+              className="px-2 text-sm text-neutral-500"
             >
               …
             </li>
@@ -531,7 +531,7 @@ function PaginationLink({
       <span
         aria-disabled="true"
         aria-label={ariaLabel}
-        className="inline-flex items-center rounded-md border border-neutral-200 bg-neutral-50 px-3 py-1.5 text-sm text-neutral-400"
+        className="inline-flex items-center rounded-md border border-neutral-200 bg-neutral-50 px-3 py-1.5 text-sm text-neutral-500"
       >
         {children}
       </span>

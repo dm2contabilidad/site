@@ -176,7 +176,7 @@ export default async function BlogPostPage({ params }: PostPageProps) {
 
           {post.category && (
             <p
-              className="mt-2 text-[11px] sm:text-xs uppercase tracking-[0.2em] text-gold-600"
+              className="mt-2 text-[11px] sm:text-xs uppercase tracking-[0.2em] text-gold-700"
               style={{ fontFamily: 'var(--font-label)' }}
             >
               {post.category.name}
@@ -294,7 +294,7 @@ export default async function BlogPostPage({ params }: PostPageProps) {
 
       {/* Author block */}
       <Section width="narrow" spacing="default" bg="white">
-        <div className="rounded-lg border border-neutral-200 bg-white p-6 md:p-8">
+        <div data-reveal="up" className="rounded-lg border border-neutral-200 bg-white p-6 md:p-8">
           <div className="flex items-start gap-5 md:gap-6">
             <div className="hidden sm:flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-navy-900 text-white">
               <span
@@ -306,7 +306,7 @@ export default async function BlogPostPage({ params }: PostPageProps) {
             </div>
             <div className="flex-1">
               <p
-                className="text-[11px] uppercase tracking-[0.2em] text-gold-600"
+                className="text-[11px] uppercase tracking-[0.2em] text-gold-700"
                 style={{ fontFamily: 'var(--font-label)' }}
               >
                 Sobre o autor
@@ -333,9 +333,9 @@ export default async function BlogPostPage({ params }: PostPageProps) {
       {/* Related service CTA */}
       {ctxService && (
         <Section width="narrow" spacing="default" bg="soft">
-          <div className="rounded-lg border border-neutral-200 bg-white p-6 md:p-8">
+          <div data-reveal="up" className="rounded-lg border border-neutral-200 bg-white p-6 md:p-8">
             <p
-              className="text-[11px] uppercase tracking-[0.2em] text-gold-600"
+              className="text-[11px] uppercase tracking-[0.2em] text-gold-700"
               style={{ fontFamily: 'var(--font-label)' }}
             >
               Serviço relacionado
@@ -351,7 +351,7 @@ export default async function BlogPostPage({ params }: PostPageProps) {
             </p>
             <Link
               href={`/servicos-contabeis/${ctxService.slug}`}
-              className="mt-5 inline-flex items-center text-sm font-semibold text-navy-800 hover:text-gold-600 transition-colors"
+              className="mt-5 inline-flex items-center text-sm font-semibold text-navy-800 hover:text-gold-700 transition-colors"
             >
               Conhecer o serviço →
             </Link>
@@ -363,7 +363,7 @@ export default async function BlogPostPage({ params }: PostPageProps) {
       <Section width="narrow" spacing="sm" bg="white">
         <Link
           href="/blog"
-          className="inline-flex items-center text-sm font-semibold text-navy-800 hover:text-gold-600 transition-colors"
+          className="inline-flex items-center text-sm font-semibold text-navy-800 hover:text-gold-700 transition-colors"
         >
           ← Voltar para todos os artigos
         </Link>

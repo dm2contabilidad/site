@@ -5,6 +5,7 @@ import { Section } from '@/components/layout/Section';
 import { Button } from '@/components/ui/Button';
 import { CredibilityBar } from '@/components/sections/CredibilityBar';
 import { CTAStrip } from '@/components/sections/CTAStrip';
+import { WhatsAppLeadForm } from '@/components/forms/WhatsAppLeadForm';
 import { LocalBusinessSchema, WebSiteSchema } from '@/components/seo/SchemaMarkup';
 import { getFeaturedPosts } from '@/lib/blog/queries';
 import type { BlogPost } from '@/types/blog';
@@ -116,7 +117,7 @@ export default async function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/85 to-navy-900/40" />
 
         <div className="relative z-10 w-full pt-32 sm:pt-36 md:pt-40 pb-16 md:pb-24">
-          <div className="max-w-6xl mx-auto px-5 md:px-8">
+          <div className="max-w-6xl mx-auto px-5 md:px-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-14 items-end">
             <div className="max-w-3xl">
               <p
                 className="text-[11px] sm:text-xs uppercase tracking-[0.22em] sm:tracking-[0.25em] text-gold-500 mb-5 md:mb-6"
@@ -155,6 +156,9 @@ export default async function HomePage() {
                 </Button>
               </div>
             </div>
+            <div className="w-full">
+              <WhatsAppLeadForm />
+            </div>
           </div>
         </div>
 
@@ -175,7 +179,7 @@ export default async function HomePage() {
       <Section spacing="lg">
         <div className="max-w-2xl mb-10 md:mb-14">
           <p
-            className="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-gold-600 mb-3"
+            className="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-gold-700 mb-3"
             style={{ fontFamily: 'var(--font-label)' }}
           >
             Serviços contábeis
@@ -194,15 +198,18 @@ export default async function HomePage() {
 
         {/* TOP — 2 protagonistas: vertical, densos, com lista 'Inclui' */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6 mb-5 md:mb-6">
-          {protagonistServices.map((service) => (
+          {protagonistServices.map((service, i) => (
             <Link
               key={service.href}
               href={service.href}
+              data-reveal="up"
+              style={{ '--reveal-delay': `${i * 80}ms` } as React.CSSProperties}
               className="group relative flex flex-col bg-white rounded-lg border border-[color:var(--color-border-soft)] p-7 md:p-9 hover:border-navy-800 hover:shadow-[0_8px_28px_-12px_rgba(7,71,93,0.18)] transition-all"
             >
               {/* Acento gold superior */}
               <span
                 aria-hidden="true"
+                data-gold-line
                 className="absolute top-0 left-7 right-7 md:left-9 md:right-9 h-[3px] bg-gold-500 rounded-full"
               />
               <h3
@@ -218,7 +225,7 @@ export default async function HomePage() {
               {/* Lista 'Inclui' — refuerza densidad técnica e GEO */}
               <div className="mt-6 pt-6 border-t border-[color:var(--color-border-soft)]">
                 <p
-                  className="text-[10px] uppercase tracking-[0.18em] text-gold-600 mb-3 font-semibold"
+                  className="text-[10px] uppercase tracking-[0.18em] text-gold-700 mb-3 font-semibold"
                   style={{ fontFamily: 'var(--font-label)' }}
                 >
                   Inclui
@@ -236,7 +243,7 @@ export default async function HomePage() {
                 </ul>
               </div>
 
-              <span className="mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-navy-800 group-hover:text-gold-600 transition-colors">
+              <span className="mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-navy-800 group-hover:text-gold-700 transition-colors">
                 Conhecer {service.title.toLowerCase()}
                 <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
               </span>
@@ -246,10 +253,12 @@ export default async function HomePage() {
 
         {/* BOTTOM — 2 soporte: horizontal, compactos, acento gold lateral (mismo elemento, distinta orientación) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
-          {supportServices.map((service) => (
+          {supportServices.map((service, i) => (
             <Link
               key={service.href}
               href={service.href}
+              data-reveal="up"
+              style={{ '--reveal-delay': `${i * 80}ms` } as React.CSSProperties}
               className="group relative flex items-start gap-5 bg-white rounded-lg border border-[color:var(--color-border-soft)] p-5 md:p-6 hover:border-navy-800 hover:shadow-[0_8px_28px_-12px_rgba(7,71,93,0.18)] transition-all overflow-hidden"
             >
               {/* Acento gold lateral — mismo lenguaje que el superior, rotado */}
@@ -267,7 +276,7 @@ export default async function HomePage() {
               </div>
               <span
                 aria-hidden="true"
-                className="shrink-0 mt-1 text-navy-800 group-hover:text-gold-600 transition-all group-hover:translate-x-0.5 text-lg"
+                className="shrink-0 mt-1 text-navy-800 group-hover:text-gold-700 transition-all group-hover:translate-x-0.5 text-lg"
               >
                 →
               </span>
@@ -285,7 +294,7 @@ export default async function HomePage() {
         <div className="max-w-6xl mx-auto px-5 md:px-8 py-16 md:py-24 lg:py-28">
           {/* Top row: copy + foto real */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-7" data-reveal="left">
               <p
                 className="text-[11px] sm:text-xs uppercase tracking-[0.22em] sm:tracking-[0.25em] text-gold-500 mb-5 md:mb-6"
                 style={{ fontFamily: 'var(--font-label)' }}
@@ -331,7 +340,7 @@ export default async function HomePage() {
             </div>
 
             {/* Imagem ilustrativa — ambiente corporativo, com fade lateral hacia el bloque navy */}
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-5" data-reveal="right">
               <div className="relative aspect-[16/10] sm:aspect-[3/2] lg:aspect-[4/5] rounded-lg overflow-hidden">
                 <Image
                   src="/images/photos/escritorio-dm2-vila-mariana.webp"
@@ -381,8 +390,8 @@ export default async function HomePage() {
                   title: 'Responsabilidade técnica',
                   text: 'Análise revisada internamente. Em escritório registrado no CRC-SP, sem terceirização técnica.',
                 },
-              ].map((p) => (
-                <li key={p.n} className="flex gap-5">
+              ].map((p, i) => (
+                <li key={p.n} className="flex gap-5" data-reveal="up" style={{ '--reveal-delay': `${i * 80}ms` } as React.CSSProperties}>
                   <span
                     className="shrink-0 text-gold-500 text-2xl font-bold tracking-tight pt-0.5"
                     style={{ fontFamily: 'var(--font-display)' }}
@@ -408,7 +417,7 @@ export default async function HomePage() {
       <Section spacing="lg">
         <div className="max-w-2xl mb-10 md:mb-14">
           <p
-            className="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-gold-600 mb-3"
+            className="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-gold-700 mb-3"
             style={{ fontFamily: 'var(--font-label)' }}
           >
             Especialidades por setor
@@ -426,11 +435,13 @@ export default async function HomePage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
-          {niches.map((niche) => (
+          {niches.map((niche, i) => (
             <Link
               key={niche.href}
               href={niche.href}
-              className="group flex flex-col p-6 md:p-7 rounded-lg border border-[color:var(--color-border-soft)] bg-white hover:border-navy-800 hover:shadow-md transition-all"
+              data-reveal="up"
+              style={{ '--reveal-delay': `${i * 80}ms` } as React.CSSProperties}
+              className="group flex flex-col p-6 md:p-7 rounded-lg border border-[color:var(--color-border-soft)] bg-white hover:border-navy-800 hover:shadow-md hover:-translate-y-1 transition-all duration-200"
             >
               <h3
                 className="text-lg md:text-xl font-bold text-navy-900 mb-3 md:mb-4 leading-snug"
@@ -452,7 +463,7 @@ export default async function HomePage() {
                   </span>
                 ))}
               </div>
-              <span className="mt-5 text-sm font-semibold text-navy-800 group-hover:text-gold-600 transition-colors">
+              <span className="mt-5 text-sm font-semibold text-navy-800 group-hover:text-gold-700 transition-colors">
                 Ver especialidade →
               </span>
             </Link>
@@ -466,7 +477,7 @@ export default async function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
             <div className="lg:col-span-5">
             <p
-              className="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-gold-600 mb-3"
+              className="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-gold-700 mb-3"
               style={{ fontFamily: 'var(--font-label)' }}
             >
               Portal do cliente
@@ -503,7 +514,7 @@ export default async function HomePage() {
             </ul>
           </div>
 
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7" data-reveal="right">
             {/* Vitrina institucional — composição estática, sem rotação nem autoplay */}
             <div
               role="group"
@@ -630,7 +641,7 @@ export default async function HomePage() {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 md:mb-10 gap-5 md:gap-4">
           <div className="max-w-xl">
             <p
-              className="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-gold-600 mb-3"
+              className="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-gold-700 mb-3"
               style={{ fontFamily: 'var(--font-label)' }}
             >
               Conteúdo
@@ -648,7 +659,7 @@ export default async function HomePage() {
           </div>
           <Link
             href="/blog"
-            className="inline-flex items-center text-sm font-semibold text-navy-800 hover:text-gold-600 transition-colors shrink-0"
+            className="inline-flex items-center text-sm font-semibold text-navy-800 hover:text-gold-700 transition-colors shrink-0"
           >
             Ver todos os artigos →
           </Link>
@@ -662,7 +673,8 @@ export default async function HomePage() {
               return (
                 <article
                   key={post.id}
-                  className="group relative flex flex-col rounded-lg overflow-hidden bg-white border border-[color:var(--color-border-soft)] hover:border-navy-800 hover:shadow-md transition-all"
+                  data-reveal="up"
+                  className="group relative flex flex-col rounded-lg overflow-hidden bg-white border border-[color:var(--color-border-soft)] hover:border-navy-800 hover:shadow-md hover:-translate-y-1 transition-all duration-200"
                 >
                   <div className="relative aspect-[16/10] bg-navy-50 overflow-hidden">
                     {post.coverImageUrl ? (

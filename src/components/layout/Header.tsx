@@ -126,7 +126,7 @@ export function Header() {
                   <div className="absolute top-full left-0 pt-2">
                     <div
                       role="menu"
-                      className="bg-white rounded-lg shadow-xl border border-[color:var(--color-border-soft)] py-2 min-w-[300px]"
+                      className="dropdown-in bg-white rounded-lg shadow-xl border border-[color:var(--color-border-soft)] py-2 min-w-[300px]"
                     >
                       {NAV_SERVICES.map((item) => (
                         <Link
@@ -176,7 +176,7 @@ export function Header() {
                   <div className="absolute top-full left-0 pt-2">
                     <div
                       role="menu"
-                      className="bg-white rounded-lg shadow-xl border border-[color:var(--color-border-soft)] py-2 min-w-[360px]"
+                      className="dropdown-in bg-white rounded-lg shadow-xl border border-[color:var(--color-border-soft)] py-2 min-w-[360px]"
                     >
                       {NAV_NICHES.map((item) => (
                         <Link
@@ -200,7 +200,7 @@ export function Header() {
               {/* CTA — gold sobre blanco */}
               <Link
                 href="/contato"
-                className="ml-4 px-6 py-2.5 text-sm font-semibold bg-gold-500 text-navy-900 rounded-md hover:bg-gold-600 hover:text-white transition-colors"
+                className="ml-4 px-6 py-2.5 text-sm font-semibold bg-gold-500 text-navy-900 rounded-md hover:bg-gold-600 hover:text-navy-900 transition-colors"
               >
                 Contato
               </Link>
@@ -247,12 +247,12 @@ export function Header() {
                 className="w-full flex items-center justify-between py-3 text-base font-medium text-navy-900"
               >
                 Serviços Contábeis
-                <svg className={`w-4 h-4 text-gold-600 transition-transform ${servicesOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <svg className={`w-4 h-4 text-gold-700 transition-transform ${servicesOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path d="m6 9 6 6 6-6" />
                 </svg>
               </button>
               {servicesOpen && (
-                <div className="pl-4 pb-2 space-y-0.5 border-l-2 border-gold-500/30 ml-2">
+                <div className="dropdown-in pl-4 pb-2 space-y-0.5 border-l-2 border-gold-500/30 ml-2">
                   {NAV_SERVICES.map((item) => (
                     <Link
                       key={item.slug}
@@ -266,7 +266,7 @@ export function Header() {
                   <Link
                     href="/servicos-contabeis"
                     onClick={closeMobile}
-                    className="block py-2.5 text-sm font-semibold text-navy-800 hover:text-gold-600"
+                    className="block py-2.5 text-sm font-semibold text-navy-800 hover:text-gold-700"
                   >
                     Ver todos os serviços →
                   </Link>
@@ -280,12 +280,12 @@ export function Header() {
                 className="w-full flex items-center justify-between py-3 text-base font-medium text-navy-900"
               >
                 Especialidades
-                <svg className={`w-4 h-4 text-gold-600 transition-transform ${nichesOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <svg className={`w-4 h-4 text-gold-700 transition-transform ${nichesOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path d="m6 9 6 6 6-6" />
                 </svg>
               </button>
               {nichesOpen && (
-                <div className="pl-4 pb-2 space-y-0.5 border-l-2 border-gold-500/30 ml-2">
+                <div className="dropdown-in pl-4 pb-2 space-y-0.5 border-l-2 border-gold-500/30 ml-2">
                   {NAV_NICHES.map((item) => (
                     <Link
                       key={item.href}
@@ -308,7 +308,7 @@ export function Header() {
               <Link
                 href="/contato"
                 onClick={closeMobile}
-                className="block w-full text-center py-3 bg-gold-500 text-navy-900 rounded-md font-semibold hover:bg-gold-600 hover:text-white transition-colors"
+                className="block w-full text-center py-3 bg-gold-500 text-navy-900 rounded-md font-semibold hover:bg-gold-600 hover:text-navy-900 transition-colors"
               >
                 Entrar em contato
               </Link>

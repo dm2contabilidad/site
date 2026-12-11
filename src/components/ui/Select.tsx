@@ -19,7 +19,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
         >
           {label}
           {optional && (
-            <span className="text-neutral-400 font-normal ml-1">(opcional)</span>
+            <span className="text-neutral-500 font-normal ml-1">(opcional)</span>
           )}
         </label>
         <select

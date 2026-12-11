@@ -116,7 +116,7 @@ export default function ContatoPage() {
           </div>
 
           {/* Dados de contato */}
-          <aside className="lg:col-span-2">
+          <aside className="lg:col-span-2" data-reveal="right">
             <h2
               className="text-xl font-bold text-navy-900 mb-6"
               style={{ fontFamily: 'var(--font-display)' }}

@@ -108,6 +108,103 @@ html {
 }
 
 /* ===========================================
+   Motion system — CSS nativo + MotionInit (IntersectionObserver).
+   Progressive enhancement:
+   - Sin JS, o con reduced-motion: todo el contenido queda visible
+     (la clase .motion-on nunca se añade).
+   - Con JS: los bloques [data-reveal] que aún no están en pantalla
+     parten de una opacidad moderada (0.6, nunca 0) y un desplazamiento
+     corto, y se revelan una sola vez al entrar en el viewport (.is-in).
+     El contenido nunca desaparece por completo.
+   - Los bloques visibles al cargar se marcan .is-in en el mismo ciclo
+     (MotionInit), así que no hay parpadeo en la primera pintura.
+   - Solo se anima transform y opacity. La animación usa fill
+     "backwards" para no fijar ningún estado final: así no interfiere
+     con los hover de Tailwind (translate) ni con transiciones.
+   =========================================== */
+
+@keyframes dm2-reveal-up {
+  from { opacity: 0.6; transform: var(--reveal-from); }
+}
+@keyframes dm2-reveal-left {
+  from { opacity: 0.6; transform: var(--reveal-from); }
+}
+@keyframes dm2-reveal-right {
+  from { opacity: 0.6; transform: var(--reveal-from); }
+}
+@keyframes dm2-reveal-line {
+  from { transform: scaleX(0); }
+}
+@keyframes dm2-dropdown {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+
+[data-reveal="up"] { --reveal-anim: dm2-reveal-up; --reveal-from: translateY(12px); }
+[data-reveal="left"] { --reveal-anim: dm2-reveal-left; --reveal-from: translateX(-16px); }
+[data-reveal="right"] { --reveal-anim: dm2-reveal-right; --reveal-from: translateX(16px); }
+
+/* Estado pendiente (solo con JS): visible a opacidad 0.6 y desplazado.
+   Coincide con el fotograma inicial de la animación para que no haya salto. */
+.motion-on [data-reveal]:not(.is-in) {
+  opacity: 0.6;
+  transform: var(--reveal-from);
+}
+.motion-on [data-gold-line]:not(.is-in) {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.motion-on [data-reveal].is-in {
+  animation: var(--reveal-anim) 550ms cubic-bezier(0.22, 0.61, 0.36, 1) var(--reveal-delay, 0ms) backwards;
+}
+.motion-on [data-gold-line].is-in {
+  transform-origin: left center;
+  animation: dm2-reveal-line 700ms cubic-bezier(0.22, 0.61, 0.36, 1) var(--reveal-delay, 0ms) backwards;
+}
+
+/* Menús desplegables: 180 ms, sin rebote */
+.dropdown-in {
+  animation: dm2-dropdown 180ms cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+}
+
+/* FAQ: <details> nativo (funciona sin JS). La altura se anima con
+   ::details-content en navegadores que lo soportan; en el resto la
+   apertura es instantánea y sigue siendo accesible. */
+:root {
+  interpolate-size: allow-keywords;
+}
+.faq-item::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 220ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    content-visibility 220ms allow-discrete;
+}
+.faq-item[open]::details-content {
+  block-size: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item::details-content {
+    transition: none;
+  }
+  .motion-on [data-reveal]:not(.is-in),
+  .motion-on [data-gold-line]:not(.is-in) {
+    opacity: 1;
+    transform: none;
+  }
+  .motion-on [data-reveal].is-in,
+  .motion-on [data-gold-line].is-in,
+  .dropdown-in {
+    animation: none;
+  }
+  /* Microinteracciones de elevación: sin desplazamiento */
+  [class*="hover:-translate-y"]:hover {
+    translate: none;
+  }
+}
+
+/* ===========================================
    .article-body — typography for blog post HTML
    Wraps content_html rendered via dangerouslySetInnerHTML.
    Tight, premium, institutional. Not Medium-style.

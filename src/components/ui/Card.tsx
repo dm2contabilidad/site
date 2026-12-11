@@ -30,7 +30,7 @@ export function Card({
     'relative rounded-lg border bg-white',
     'transition-all duration-200',
     'border-[color:var(--color-border-soft)]',
-    href ? 'hover:border-navy-800 hover:shadow-md hover:-translate-y-0.5 cursor-pointer' : '',
+    href ? 'hover:border-navy-800 hover:shadow-md hover:-translate-y-1 cursor-pointer' : '',
     paddingStyles[padding],
     className,
   ]
